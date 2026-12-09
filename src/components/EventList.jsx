@@ -12,7 +12,10 @@ export const EventList = () => {
             }
 
             fetchEvents();
-        })
+        }, []);
+
+
+
 
 
     return (
@@ -34,11 +37,12 @@ export const EventList = () => {
                             <td>{event.name}</td>
                             <td>{event.description}</td>
                             <td>{event.date}</td>
-                            <td>{event.container}</td>
+                            <td>{event.container === "count" ? "تعداد" : "مبلغ"}</td>
                         </tr>
                     ))}
                 </tbody>
             </table>
+            
         </div>
     )
 }

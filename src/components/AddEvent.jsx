@@ -44,7 +44,7 @@ export const AddEvent = () => {
 
                 <input type="date" className="form-control mb-3" onChange={(e) => setEventDate(e.target.value)} value={eventDate} />
                 
-                <textarea type="text" className="form-control mb-3" placeholder="توضیحات" value={eventDescription} onChange={(e) => setEventDescription(e.target.value)} />
+                <textarea className="form-control mb-3" placeholder="توضیحات" value={eventDescription} onChange={(e) => setEventDescription(e.target.value)} />
                 <button type="submit" className="btn btn-success w-100">ثبت</button>
             </form>
         </div>

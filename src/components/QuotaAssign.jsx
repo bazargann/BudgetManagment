@@ -11,7 +11,7 @@ export const QuotaAssign = () => {
     const [event, setShowEvent] = useState("");
     const [quota, setShowQuota] = useState("");
     const [description, setShowDescription] = useState("");
-    const [jsonQuota, setJsonQuota] = useState([])
+    
 
     const term = searchTerm.trim();
 
