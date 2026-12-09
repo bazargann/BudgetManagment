@@ -8,6 +8,9 @@ import { QuotaAssign } from "./components/QuotaAssign";
 import { QuotaList } from "./components/QuotaList";
 import { AddUser } from "./components/AddUser";
 import {UserList} from "./components/UserList";
+import { AddEvent } from "./components/AddEvent";
+import { EventList } from "./components/EventList";
+
 
 document.documentElement.dir = "rtl";
 
@@ -20,6 +23,9 @@ createRoot(document.getElementById("root")).render(
                 <Route path="QuotaList" element={<QuotaList />} />
                 <Route path="AddUser" element={<AddUser />} />
                 <Route path="UserList" element={<UserList />} />
+                <Route path="AddEvent" element={<AddEvent />} />
+                <Route path="EventList" element={<EventList />} />
+                <Route path="*" element={<h1>صفحه مورد نظر یافت نشد</h1>} />
             </Route>
 
             <Route path="/login" element={<Login />} />

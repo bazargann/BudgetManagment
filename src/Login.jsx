@@ -1,6 +1,6 @@
 function Login() {
   return (
-    <div className="min-vh-100 d-flex justify-content-center align-items-center bg-danger p-3">
+    <div className="min-vh-100 d-flex justify-content-center align-items-center bg-black p-3">
       <form className="card border-success shadow p-4 w-100" style={{ maxWidth: "360px" }}>
         <h3 className="text-center text-success mb-4">ورود | ثبت نام</h3>
 

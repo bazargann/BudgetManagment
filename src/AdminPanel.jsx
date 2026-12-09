@@ -4,9 +4,14 @@ import { Link, Outlet } from "react-router-dom";
 function AdminPanel() {
   const [IsEvent, setIsEvent] = useState(false);
   const [IsUsers, setIsUsers] = useState(false);
+  const [IsQuota, setIsQuota] = useState(false);
 
   const handlerEvent = () => {
     setIsEvent(!IsEvent);
+  }
+
+  const handlerQuota = () => {
+    setIsQuota(!IsQuota);
   };
 
   const handlerUsers = () => {
@@ -36,13 +41,36 @@ function AdminPanel() {
 
             </li>
 
+            {/* رویداد */}
+
 
             <li className="nav-item list-unstyled p-0 m-0">
               <button className="btn btn-outline-light mb-3 w-100 text-start" onClick={handlerEvent}>
-                سهمیه
+                رویداد
               </button>
 
               {IsEvent && (
+                <ul className="list-unstyled p-2">
+                  <li className="py-1">
+                      <Link to="/AddEvent" className="text-decoration-none text-white">افزودن رویداد</Link>
+                  </li>
+                  
+                  <li className="py-1 pb-3">
+                      <Link to="/EventList" className="text-decoration-none text-white">لیست رویدادها</Link>
+                  </li>
+                  
+                </ul>
+              )}
+            </li>
+
+
+            {/* سهمیه */}
+            <li className="nav-item list-unstyled p-0 m-0">
+              <button className="btn btn-outline-light mb-3 w-100 text-start" onClick={handlerQuota}>
+                سهمیه
+              </button>
+
+              {IsQuota && (
                 <ul className="list-unstyled p-2">
                   <li className="py-1">
                       <Link to="/QuotaAssign" className="text-decoration-none text-white">تخصیص</Link>
