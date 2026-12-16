@@ -62,7 +62,7 @@ function AdminPanel() {
                   </li>
                   
                   <li className="py-1 pb-3">
-                      <Link to="/AllocationQuotaList" className="text-decoration-none text-white">لیست سهمیه ها</Link>
+                      <Link to="/QuotaList" className="text-decoration-none text-white">لیست سهمیه ها</Link>
                   </li>
                   
                 </ul>
@@ -104,11 +104,11 @@ function AdminPanel() {
               {IsAllocation && (
                 <ul className="list-unstyled p-2">
                   <li className="py-1">
-                      <Link to="/QuotaAssign" className="text-decoration-none text-white">تخصیص</Link>
+                      <Link to="/AddAllocation" className="text-decoration-none text-white">تخصیص</Link>
                   </li>
                   
                   <li className="py-1 pb-3">
-                      <Link to="/QuotaList" className="text-decoration-none text-white">لیست تخصیص ها</Link>
+                      <Link to="/AllocationList" className="text-decoration-none text-white">لیست تخصیص ها</Link>
                   </li>
                   
                 </ul>

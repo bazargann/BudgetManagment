@@ -62,6 +62,27 @@
       "amount": 1,
       "description": "",
       "id": 3
+    },
+    {
+      "userId": 3,
+      "eventId": "3",
+      "amount": 99,
+      "description": "",
+      "id": 4
+    },
+    {
+      "userId": 1,
+      "eventId": "3",
+      "amount": 111,
+      "description": "",
+      "id": 5
+    },
+    {
+      "userId": 1,
+      "eventId": "3",
+      "amount": 399,
+      "description": "",
+      "id": 6
     }
   ],
   "events": [

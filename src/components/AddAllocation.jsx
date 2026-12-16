@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 
-export const QuotaAssign = () => {
+export const AddAllocation = () => {
 
     const [searchTerm, setSearchTerm] = useState("");
     const [users, setUsers] = useState([]);
@@ -14,8 +14,11 @@ export const QuotaAssign = () => {
     const [events, setEvents] = useState([]);
     const [quotas, setQuotas] = useState([]);
     const [messageQuota, setMessageQuota] = useState("");
+    const [allocations, setAllocations] = useState([]);
 
     const term = searchTerm.trim();
+
+    const selectedQuota = quotas.find((q) => String(q.eventId) === String(event));
 
 
     useEffect(() => {
@@ -37,6 +40,14 @@ export const QuotaAssign = () => {
             setQuotas(response.data)
         }
         fetchQuotas();
+
+        const fetchAllocation = async () => {
+            const response = await axios.get("http://localhost:3001/allocations")
+            setAllocations(response.data)
+        }
+        fetchAllocation ();
+
+
     }, []);
 
 
@@ -68,24 +79,25 @@ export const QuotaAssign = () => {
             return;
         }
 
-        if (Number(quota) > selectedQuota.value) {
-            setMessageQuota("مبلغ نمی‌تواند از سقف سهمیه بیشتر باشد");
-            return;
-        }
-
         if (Number(quota) <= 0) {
             setMessageQuota("مبلغ باید بیشتر از صفر باشد");
             return;
         }
 
-        const allocations = {
+        if (Number(quota) > selectedQuota.value) {
+            setMessageQuota("مبلغ نمی‌تواند از سقف سهمیه بیشتر باشد");
+            return;
+        }
+
+        const newAllocation = {
             userId: selectedUser.id,
             eventId: event,
             amount: Number(quota),
             description: description,
-        }
+        };
 
-        await axios.post("http://localhost:3001/allocations", allocations);
+        const response = await axios.post("http://localhost:3001/allocations", newAllocation);
+        setAllocations([...allocations, response.data]);
         resAllocations();
 
     }
@@ -97,12 +109,19 @@ export const QuotaAssign = () => {
         setShowEvent("");
         setSelectedUser(null);
         setSearchTerm("");
-        setMessage("سهمیه با موفقیت ثبت شد");
-        setMessageQuota("")
+        setMessageQuota("");
+        setMessage("سهمیه با موفقیت ثبت شد")
     }
 
-    const selectedQuota = quotas.find((q) => String(q.eventId) === String(event));
-   
+
+    let usedAmount = 0;
+    allocations.forEach((item) => {
+        if (String(item.eventId) === String(event)) {
+            usedAmount = usedAmount + item.amount;
+        }
+    });
+
+    const remaining = selectedQuota ? selectedQuota.value - usedAmount : 0;
 
     return (
         <>
@@ -130,6 +149,13 @@ export const QuotaAssign = () => {
                 {event && !selectedQuota && <p>برای این رویداد سهمیه‌ای ثبت نشده است</p>}
 
                 <input type="number" className="form-control mb-3" placeholder="مقدار سهمیه" onChange={(e) => setShowQuota(e.target.value)} value={quota} name="quota" />
+                {selectedQuota && (
+                    <div>
+                        <p>سقف سهمیه این رویداد: {selectedQuota.value}</p>
+                        <p>تخصیص داده‌شده: {usedAmount}</p>
+                        <p>باقی‌مانده: {remaining}</p>
+                    </div>
+                )}
                 <p>{messageQuota}</p>
                 <textarea className="form-control mb-3" placeholder="توضیحات" rows="3" onChange={(e) => setShowDescription(e.target.value)} value={description} name="description"></textarea>
                 <button type="submit" className="btn btn-success w-100">ثبت</button>

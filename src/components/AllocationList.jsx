@@ -1,10 +1,11 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
 
-export const QuotaList = () => {
+export const AllocationList = () => {
     const [allocation, setAllocation] = useState([]);
     const [users, setUsers] = useState([]);
     const [Events, setEvents] = useState([]);
+    const [search, setSearch] = useState("");
 
     useEffect(() => {
         const fetchAllocation = async () => {
@@ -41,10 +42,20 @@ export const QuotaList = () => {
         return foundEvent ? foundEvent.name : "نامشخص";
     };
 
+    const filteredAllocation = allocation.filter((item) =>
+        getUserName(item.userId).includes(search)
+    );
 
     return (
         <div>
             <h1 className="text-center mt-5">لیست تخصیص ها</h1>
+            <input
+                className="form-control mb-3"
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="جستجوی نام کاربر..."
+            />
             <table className="table table-striped">
                 <thead>
                     <tr>
@@ -56,7 +67,7 @@ export const QuotaList = () => {
                 </thead>
                 <tbody>
                     {
-                        allocation.map((res) => (
+                        filteredAllocation.map((res) => (
                             <tr key={res.id}>
                                 <td>{getUserName(res.userId)}</td>
                                 <td>{getEventName(res.eventId)}</td>

@@ -1,17 +1,17 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
 
-export const AllocationQuotaList = () => {
-    const [AllocationList, setAllocationList] = useState([]);
-    const [Events, setEvents] = useState([]);
+export const QuotaList = () => {
+    const [quotas, setQuotas] = useState([]);
+    const [events, setEvents] = useState([]);
 
-    
+
     useEffect(() => {
-        const fetchAllocationList = async () => {
+        const fetchQuotas = async () => {
             const response = await axios.get("http://localhost:3001/quotas")
-            setAllocationList(response.data);
+            setQuotas(response.data);
         }
-        fetchAllocationList();
+        fetchQuotas();
 
         const fetchEvents = async () => {
             const response = await axios.get("http://localhost:3001/events");
@@ -22,7 +22,7 @@ export const AllocationQuotaList = () => {
     }, []);
 
     const getEventName = (eventId) => {
-        const foundEvent = Events.find((event) => String(event.id) === String(eventId));
+        const foundEvent = events.find((event) => String(event.id) === String(eventId));
         return foundEvent ? foundEvent.name : "نامشخص";
     };
 
@@ -34,15 +34,15 @@ export const AllocationQuotaList = () => {
                 <thead>
                     <tr>
                         <th>نام رویداد</th>
-                        <th> سمهیه</th>
+                        <th>سهمیه</th>
                     </tr>
                 </thead>
                 <tbody>
                     {
-                        AllocationList.map((Allocation) => (
-                            <tr key={Allocation.id}>
-                                <td>{getEventName(Allocation.eventId)}</td>
-                                <td>{Allocation.value}</td>
+                        quotas.map((quota) => (
+                            <tr key={quota.id}>
+                                <td>{getEventName(quota.eventId)}</td>
+                                <td>{quota.value}</td>
                             </tr>
                         ))}
                 </tbody>
