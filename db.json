@@ -1,71 +1,67 @@
 {
   "users": [
     {
-      "FirstName": "milad",
-      "LastName": "bazargan",
-      "NationalID": "0.2432165461",
-      "PhoneNumber": "346513215413",
-      "Email": "bazargan.milad@gmail.com",
-      "password": "Aa123456",
+      "FirstName": "میلاد",
+      "LastName": "بازرگان",
+      "NationalID": "0016478290",
+      "PhoneNumber": "09122622029",
+      "Email": "",
+      "password": "",
+      "role": "user",
       "id": 1
-    },
-    {
-      "FirstName": "ali",
-      "LastName": "alizadeh",
-      "NationalID": "245431321321",
-      "PhoneNumber": "09122654213613",
-      "Email": "milad@gmail.com",
-      "password": "123456",
-      "id": 3
     },
     {
       "FirstName": "کامران",
       "LastName": "کبیری",
-      "NationalID": "0016478290",
-      "PhoneNumber": "09364510457",
-      "Email": "kamran@gmail.com",
-      "password": "Aa123456",
+      "NationalID": "0016478280",
+      "PhoneNumber": "09364510451",
+      "Email": "",
+      "password": "",
+      "role": "user",
+      "id": 3
+    },
+    {
+      "FirstName": "محمد حسین ",
+      "LastName": "کریمی ",
+      "NationalID": "0016478250",
+      "PhoneNumber": "09021232257",
+      "Email": "",
+      "password": "",
+      "role": "user",
       "id": 4
     },
     {
-      "FirstName": "alireza",
-      "LastName": "askari",
-      "NationalID": "0016478290",
-      "PhoneNumber": "09122622025",
-      "Email": "askari@gmail.com",
-      "password": "452652356235",
+      "FirstName": "مصطفی",
+      "LastName": "طرفیانی",
+      "NationalID": "0016478240",
+      "PhoneNumber": "09124452568",
+      "Email": "",
+      "password": "",
       "role": "user",
       "id": 5
     }
   ],
   "allocations": [
     {
-      "userId": 3,
-      "eventName": "Livelihood Package",
-      "amount": 100000,
-      "description": "برای اهده به خانواده محروم",
+      "userId": 1,
+      "eventName": "2",
+      "amount": 10,
+      "description": "گروه جهادی میلاد ",
       "id": 1
     },
     {
       "userId": 3,
-      "eventName": "Livelihood Package",
-      "amount": 100000,
-      "description": "برای اهده به خانواده محروم",
+      "eventName": "2",
+      "amount": 20,
+      "description": "توزیع بسته در اول مهر ماه",
       "id": 2
     },
     {
       "userId": 1,
-      "eventName": "Stationery",
-      "amount": 1000000,
-      "description": "10 بسته به خدمت گیرنده ها محروم ",
+      "eventId": "3",
+      "amount": 1,
+      "description": "",
       "id": 3
-    },
-    {
-      "userId": 4,
-      "eventName": "Dowry",
-      "amount": 10,
-      "description": "10 عدد جهیزیه ",
-      "id": 4
     }
   ],
   "events": [
@@ -105,6 +101,40 @@
       "container": "amount",
       "date": "2026-12-10",
       "id": 6
+    },
+    {
+      "name": "ناباروری",
+      "description": "کمک به زوج های نابارور مناطق محروم",
+      "container": "count",
+      "date": "2026-11-21",
+      "id": 7
+    }
+  ],
+  "quotas": [
+    {
+      "eventId": "1",
+      "value": 10000000000,
+      "id": 1
+    },
+    {
+      "eventId": "3",
+      "value": 600,
+      "id": 4
+    },
+    {
+      "eventId": "4",
+      "value": 2000,
+      "id": 5
+    },
+    {
+      "eventId": "5",
+      "value": 100000,
+      "id": 7
+    },
+    {
+      "eventId": "7",
+      "value": 20000000000,
+      "id": 8
     }
   ]
 }

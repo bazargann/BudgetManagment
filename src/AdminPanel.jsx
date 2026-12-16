@@ -4,19 +4,25 @@ import { Link, Outlet } from "react-router-dom";
 function AdminPanel() {
   const [IsEvent, setIsEvent] = useState(false);
   const [IsUsers, setIsUsers] = useState(false);
-  const [IsQuota, setIsQuota] = useState(false);
+  const [IsAllocation, setIsAllocation] = useState(false);
+  const [IsQuota , setIsQuota] = useState (false);
 
   const handlerEvent = () => {
     setIsEvent(!IsEvent);
-  }
+  };
 
-  const handlerQuota = () => {
-    setIsQuota(!IsQuota);
+  const handlerIsAllocation = () => {
+    setIsAllocation(!IsAllocation);
   };
 
   const handlerUsers = () => {
     setIsUsers(!IsUsers);
   };
+
+
+  const handlerQuota = () => {
+      setIsQuota(!IsQuota)
+  }
 
 
 
@@ -41,6 +47,31 @@ function AdminPanel() {
 
             </li>
 
+
+            {/* سهمیه */}
+            
+            <li className="nav-item list-unstyled p-0 m-0">
+              <button className="btn btn-outline-light mb-3 w-100 text-start" onClick={handlerQuota}>
+                سهمیه
+              </button>
+
+              {IsQuota && (
+                <ul className="list-unstyled p-2">
+                  <li className="py-1">
+                      <Link to="/AddQuota" className="text-decoration-none text-white">افزودن سهمیه</Link>
+                  </li>
+                  
+                  <li className="py-1 pb-3">
+                      <Link to="/AllocationQuotaList" className="text-decoration-none text-white">لیست سهمیه ها</Link>
+                  </li>
+                  
+                </ul>
+              )}
+            </li>
+
+
+
+
             {/* رویداد */}
 
 
@@ -64,13 +95,13 @@ function AdminPanel() {
             </li>
 
 
-            {/* سهمیه */}
+            {/* تخصیص */}
             <li className="nav-item list-unstyled p-0 m-0">
-              <button className="btn btn-outline-light mb-3 w-100 text-start" onClick={handlerQuota}>
-                سهمیه
+              <button className="btn btn-outline-light mb-3 w-100 text-start" onClick={handlerIsAllocation}>
+                تخصیص
               </button>
 
-              {IsQuota && (
+              {IsAllocation && (
                 <ul className="list-unstyled p-2">
                   <li className="py-1">
                       <Link to="/QuotaAssign" className="text-decoration-none text-white">تخصیص</Link>

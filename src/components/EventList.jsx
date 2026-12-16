@@ -14,10 +14,6 @@ export const EventList = () => {
             fetchEvents();
         }, []);
 
-
-
-
-
     return (
         <div>
             <h1>لیست رویدادها</h1>
