@@ -50,7 +50,7 @@ export const AllocationList = () => {
         <div>
             <h1 className="text-center mt-5">لیست تخصیص ها</h1>
             <input
-                className="form-control mb-3"
+                className="form-control mb-3 w-25"
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
