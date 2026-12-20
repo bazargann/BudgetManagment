@@ -26,13 +26,13 @@ export const MyAllocation = () => {
 
 
 
-    const getEventName = () => {
-        const foundEvent = events.find((item) => String(events.id) ===  String(eventID));
-        return foundEvent ? events.name : "نامشخص";
+    const getEventName = (eventId) => {
+        const foundEvent = events.find((item) => String(item.id) ===  String(eventId));
+        return foundEvent ? foundEvent.name : "نامشخص";
     };
 
-    const MyAllocation = allocation.filter((item) => {
-        return String(item.userID) === String(loggedUser.id)
+    const myAllocation = allocation.filter((item) => {
+        return String(item.userId) === String(loggedUser.id)
     });
 
     return(
@@ -40,7 +40,7 @@ export const MyAllocation = () => {
         <div>
                 <h2>تخصیص های من</h2>
 
-                <table>
+                <table className="table table-striped">
                     <thead>
                         <tr>
                             <th>رویداد</th>
@@ -50,12 +50,11 @@ export const MyAllocation = () => {
                     </thead>
                     <tbody>
                         {
-                            MyAllocation.map((item) =>
+                            myAllocation.map((item) =>
                                 <tr key={item.id}>
-                                    <th>{getEventName(item.userId)}</th>
-                                    <th>{item.amount}</th>
-                                    <th>{item.description}</th>
-
+                                    <td>{getEventName(item.eventId)}</td>
+                                    <td>{item.amount}</td>
+                                    <td>{item.description}</td>
                                 </tr>
                             
                             )
