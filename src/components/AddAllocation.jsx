@@ -84,7 +84,7 @@ export const AddAllocation = () => {
             return;
         }
 
-        if (Number(quota) > selectedQuota.value) {
+        if (Number(quota) > remaining) {
             setMessageQuota("مبلغ نمی‌تواند از سقف سهمیه بیشتر باشد");
             return;
         }

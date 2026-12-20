@@ -83,6 +83,27 @@
       "amount": 399,
       "description": "",
       "id": 6
+    },
+    {
+      "userId": 1,
+      "eventId": "5",
+      "amount": 10,
+      "description": "",
+      "id": 7
+    },
+    {
+      "userId": 1,
+      "eventId": "2",
+      "amount": 80,
+      "description": "",
+      "id": 8
+    },
+    {
+      "userId": 3,
+      "eventId": "2",
+      "amount": 20,
+      "description": "",
+      "id": 9
     }
   ],
   "events": [
@@ -156,11 +177,6 @@
       "eventId": "7",
       "value": 20000000000,
       "id": 8
-    },
-    {
-      "eventId": "2",
-      "value": 2,
-      "id": 9
     },
     {
       "eventId": "2",

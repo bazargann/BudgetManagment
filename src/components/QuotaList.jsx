@@ -40,8 +40,8 @@ export const QuotaList = () => {
     return (
         <div>
             <h2>لیست سهمیه</h2>
-
-            <select className="form-select mb-3" value={selectedEventId} onChange={(e) => setSelectedEventId(e.target.value)}>
+            <label htmlFor="">جستجو بر اساس رویداد</label>
+            <select className="form-select mb-3 w-25" value={selectedEventId} onChange={(e) => setSelectedEventId(e.target.value)}>
                 <option value="">همه رویدادها</option>
                 {events.map((event) => (
                     <option key={event.id} value={event.id}>
