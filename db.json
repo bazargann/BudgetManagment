@@ -5,107 +5,23 @@
       "LastName": "بازرگان",
       "NationalID": "0016478290",
       "PhoneNumber": "09122622029",
-      "Email": "",
-      "password": "",
-      "role": "user",
-      "id": 1
-    },
-    {
-      "FirstName": "کامران",
-      "LastName": "کبیری",
-      "NationalID": "0016478280",
-      "PhoneNumber": "09364510451",
-      "Email": "",
-      "password": "",
-      "role": "user",
-      "id": 3
-    },
-    {
-      "FirstName": "محمد حسین ",
-      "LastName": "کریمی ",
-      "NationalID": "0016478250",
-      "PhoneNumber": "09021232257",
-      "Email": "",
-      "password": "",
-      "role": "user",
-      "id": 4
-    },
-    {
-      "FirstName": "مصطفی",
-      "LastName": "طرفیانی",
-      "NationalID": "0016478240",
-      "PhoneNumber": "09124452568",
-      "Email": "",
-      "password": "",
-      "role": "user",
-      "id": 5
-    }
-  ],
-  "allocations": [
-    {
-      "userId": 1,
-      "eventName": "2",
-      "amount": 10,
-      "description": "گروه جهادی میلاد ",
-      "id": 1
-    },
-    {
-      "userId": 3,
-      "eventName": "2",
-      "amount": 20,
-      "description": "توزیع بسته در اول مهر ماه",
-      "id": 2
-    },
-    {
-      "userId": 1,
-      "eventId": "3",
-      "amount": 1,
-      "description": "",
-      "id": 3
-    },
-    {
-      "userId": 3,
-      "eventId": "3",
-      "amount": 99,
-      "description": "",
-      "id": 4
-    },
-    {
-      "userId": 1,
-      "eventId": "3",
-      "amount": 111,
-      "description": "",
-      "id": 5
-    },
-    {
-      "userId": 1,
-      "eventId": "3",
-      "amount": 399,
-      "description": "",
+      "Email": "bazargan.milad@gmail.com",
+      "password": "P@ssw0rd",
+      "role": "admin",
       "id": 6
     },
     {
-      "userId": 1,
-      "eventId": "5",
-      "amount": 10,
-      "description": "",
+      "FirstName": "محمد حسین ",
+      "LastName": "کریمی",
+      "NationalID": "0016478291",
+      "PhoneNumber": "09362459022",
+      "Email": "karimi@gmail.com",
+      "password": "Aa@123456",
+      "role": "user",
       "id": 7
-    },
-    {
-      "userId": 1,
-      "eventId": "2",
-      "amount": 80,
-      "description": "",
-      "id": 8
-    },
-    {
-      "userId": 3,
-      "eventId": "2",
-      "amount": 20,
-      "description": "",
-      "id": 9
     }
   ],
+  "allocations": [],
   "events": [
     {
       "name": "اربعین",
