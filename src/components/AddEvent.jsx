@@ -6,7 +6,7 @@ export const AddEvent = () => {
     const [eventName, setEventName] = useState("");
     const [container, setContainer] = useState("");
     const [eventDate, setEventDate] = useState("");
-    
+    const [unitAmount, setUnitAmount] = useState("");
 
 
 
@@ -17,14 +17,16 @@ export const AddEvent = () => {
             description: eventDescription,
             container: container,
             date: eventDate,
-            
+            unitAmount: Number(unitAmount)
         };
+
+
         await axios.post("http://localhost:3001/events", newEvent);
         setEventDescription("");
         setEventName("");
         setContainer("");
         setEventDate("");
-       
+        setUnitAmount("");
     }
 
     return (
@@ -41,6 +43,17 @@ export const AddEvent = () => {
                     <option value="count">تعداد</option>
                     <option value="amount">مبلغ</option>
                 </select>
+                
+                {container === "amount" && (
+
+                    <input type="number"
+                    placeholder="مبلغ هر بسته (تومان)" 
+                    className="form-control mb-3"
+                    value={unitAmount} 
+                    onChange={(e) => setUnitAmount(e.target.value)}
+                     />
+                )}
+
 
                 <input type="date" className="form-control mb-3" onChange={(e) => setEventDate(e.target.value)} value={eventDate} />
                 

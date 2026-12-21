@@ -35,13 +35,17 @@
       "name": "اربعین",
       "description": "برپایی موکب های اربعین ",
       "container": "count",
+      "unitAmount": 5000000000,
       "id": 1
+      
     },
     {
       "name": "نوشت افزار",
       "description": "توزیع بسته های معیشتی 1405",
       "container": "count",
+      "unitAmount": 100000000,
       "id": 2
+      
     },
     {
       "name": "دلگرمی",
@@ -74,6 +78,14 @@
       "container": "count",
       "date": "2026-11-21",
       "id": 7
+    },
+    {
+      "name": "ماه رمضان",
+      "description": "برپای سفره ماه رمضان ",
+      "container": "amount",
+      "date": "2026-12-10",
+      "unitAmount": 1000000000,
+      "id": 8
     }
   ],
   "quotas": [
