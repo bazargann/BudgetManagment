@@ -35,7 +35,7 @@ export const EventList = () => {
                             <td>{event.description}</td>
                             <td>{event.date}</td>
                             <td>{event.container === "count" ? "تعداد" : "مبلغ"}</td>
-                            <td>{event.container === "amount" ? "unitAmount" : "عدد"}</td>
+                            <td>{event.container === "amount" ? event.unitAmount : "-"}</td>
                         </tr>
                     ))}
                 </tbody>
